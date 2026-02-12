@@ -61,6 +61,12 @@
             stroke: black;
         }
 
+        .node.highlight {
+            fill: #f39c12;
+            stroke: #d68910;
+            stroke-width: 3;
+        }
+
         .text {
             fill: white;
             font-size: 14px;
@@ -259,7 +265,10 @@ class AVLTree {
 
     search(node, key) {
         if (!node) return false;
-        if (node.key === key) return true;
+        if (node.key === key) {
+            node.highlight = true;
+            return true;
+        }
         if (key < node.key)
             return this.search(node.left, key);
         return this.search(node.right, key);
@@ -290,7 +299,11 @@ function searchValue() {
     let value = parseFloat(document.getElementById("value").value);
     if (isNaN(value)) return;
 
+    // Clear previous highlights
+    clearHighlight(tree.root);
+    
     let found = tree.search(tree.root, value);
+    drawTree();
 
     if (found)
         showMessage(value + " found in tree", "#3498db");
@@ -330,7 +343,7 @@ function drawTree() {
         circle.setAttribute("cx", node.x);
         circle.setAttribute("cy", node.y);
         circle.setAttribute("r", 20);
-        circle.setAttribute("class","node");
+        circle.setAttribute("class", node.highlight ? "node highlight" : "node");
         svg.appendChild(circle);
 
         let text = document.createElementNS("http://www.w3.org/2000/svg","text");
