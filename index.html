@@ -386,6 +386,13 @@ function showMessage(text, color="#2ecc71") {
     }, 3000);
 }
 
+function clearHighlight(node) {
+    if (!node) return;
+    node.highlight = false;
+    clearHighlight(node.left);
+    clearHighlight(node.right);
+}
+
 </script>
 
 </body>
